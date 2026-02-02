@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>South Indian Snacks Feedback</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 16px;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+        
+        .form-content {
+            padding: 40px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .section:last-child {
+            border-bottom: none;
+        }
+        
+        .section-title {
+            font-size: 24px;
+            color: #f5576c;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-emoji {
+            font-size: 32px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+        
+        .required {
+            color: #e74c3c;
+        }
+        
+        input[type="text"],
+        input[type="tel"],
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+        
+        input[type="text"]:focus,
+        input[type="tel"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #f5576c;
+            box-shadow: 0 0 0 3px rgba(245, 87, 108, 0.1);
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .rating-group {
+            margin-bottom: 20px;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        
+        .rating-label {
+            font-weight: 600;
+            color: #555;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .stars {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .star-option {
+            position: relative;
+        }
+        
+        .star-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+        }
+        
+        .star-option label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 10px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: white;
+            font-weight: 500;
+        }
+        
+        .star-option input[type="radio"]:checked + label {
+            background: #f5576c;
+            color: white;
+            border-color: #f5576c;
+            transform: scale(1.05);
+        }
+        
+        .star-option label:hover {
+            border-color: #f5576c;
+            transform: translateY(-2px);
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 16px 40px;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(245, 87, 108, 0.3);
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(245, 87, 108, 0.4);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+        
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .success-message {
+            display: none;
+            background: #d4edda;
+            color: #155724;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            margin: 20px 0;
+            border: 2px solid #c3e6cb;
+        }
+        
+        .success-message.show {
+            display: block;
+        }
+        
+        .success-message h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                padding: 30px 20px;
+            }
+            
+            .header h1 {
+                font-size: 24px;
+            }
+            
+            .form-content {
+                padding: 20px;
+            }
+            
+            .section-title {
+                font-size: 20px;
+            }
+            
+            .stars {
+                gap: 8px;
+            }
+            
+            .star-option label {
+                padding: 8px 12px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🥘 South Indian Snacks Feedback</h1>
+            <p>Thank you for trying our homemade snacks! Your honest feedback helps us perfect our recipes and deliver the best quality. Please take 3-4 minutes to rate each snack.</p>
+        </div>
+        
+        <div class="form-content">
+            <form id="feedbackForm" action="https://formspree.io/f/xaqbdqgz" method="POST">
+                
+                <!-- Personal Information -->
+                <div class="section">
+                    <div class="section-title">
+                        <span class="section-emoji">👤</span>
+                        <span>Your Information</span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="name">Name <span class="required">*</span></label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone Number <span class="required">*</span></label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                </div>
+                
+                <!-- Mixture -->
+                <div class="section">
+                    <div class="section-title">
+                        <span class="section-emoji">🌶️</span>
+                        <span>Mixture</span>
+                    </div>
+                    
+                    <div class="rating-group">
+                        <span class="rating-label">Taste</span>
+                        <div class="stars">
+                            <div class="star-option">
+                                <input type="radio" id="mixture_taste_1" name="mixture_taste" value="1" required>
+                                <label for="mixture_taste_1">⭐ 1</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="mixture_taste_2" name="mixture_taste" value="2">
+                                <label for="mixture_taste_2">⭐⭐ 2</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="mixture_taste_3" name="mixture_taste" value="3">
+                                <label for="mixture_taste_3">⭐⭐⭐ 3</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="mixture_taste_4" name="mixture_taste" value="4">
+                                <label for="mixture_taste_4">⭐⭐⭐⭐ 4</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="mixture_taste_5" name="mixture_taste" value="5">
+                                <label for="mixture_taste_5">⭐⭐⭐⭐⭐ 5</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="rating-group">
+                        <span class="rating-label">Crispiness</span>
+                        <div class="stars">
+                            <div class="star-option">
+                                <input type="radio" id="mixture_crisp_1" name="mixture_crispiness" value="1" required>
+                                <label for="mixture_crisp_1">⭐ 1</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="mixture_crisp_2" name="mixture_crispiness" value="2">
+                                <label for="mixture_crisp_2">⭐⭐ 2</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="mixture_crisp_3" name="mixture_crispiness" value="3">
+                                <label for="mixture_crisp_3">⭐⭐⭐ 3</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="mixture_crisp_4" name="mixture_crispiness" value="4">
+                                <label for="mixture_crisp_4">⭐⭐⭐⭐ 4</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="mixture_crisp_5" name="mixture_crispiness" value="5">
+                                <label for="mixture_crisp_5">⭐⭐⭐⭐⭐ 5</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="rating-group">
+                        <span class="rating-label">Spice Level</span>
+                        <div class="stars">
+                            <div class="star-option">
+                                <input type="radio" id="mixture_spice_1" name="mixture_spice" value="1" required>
+                                <label for="mixture_spice_1">⭐ 1</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="mixture_spice_2" name="mixture_spice" value="2">
+                                <label for="mixture_spice_2">⭐⭐ 2</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="mixture_spice_3" name="mixture_spice" value="3">
+                                <label for="mixture_spice_3">⭐⭐⭐ 3</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="mixture_spice_4" name="mixture_spice" value="4">
+                                <label for="mixture_spice_4">⭐⭐⭐⭐ 4</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="mixture_spice_5" name="mixture_spice" value="5">
+                                <label for="mixture_spice_5">⭐⭐⭐⭐⭐ 5</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="rating-group">
+                        <span class="rating-label">Salt Level</span>
+                        <div class="stars">
+                            <div class="star-option">
+                                <input type="radio" id="mixture_salt_1" name="mixture_salt" value="1" required>
+                                <label for="mixture_salt_1">⭐ 1</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="mixture_salt_2" name="mixture_salt" value="2">
+                                <label for="mixture_salt_2">⭐⭐ 2</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="mixture_salt_3" name="mixture_salt" value="3">
+                                <label for="mixture_salt_3">⭐⭐⭐ 3</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="mixture_salt_4" name="mixture_salt" value="4">
+                                <label for="mixture_salt_4">⭐⭐⭐⭐ 4</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="mixture_salt_5" name="mixture_salt" value="5">
+                                <label for="mixture_salt_5">⭐⭐⭐⭐⭐ 5</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="rating-group">
+                        <span class="rating-label">Freshness</span>
+                        <div class="stars">
+                            <div class="star-option">
+                                <input type="radio" id="mixture_fresh_1" name="mixture_freshness" value="1" required>
+                                <label for="mixture_fresh_1">⭐ 1</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="mixture_fresh_2" name="mixture_freshness" value="2">
+                                <label for="mixture_fresh_2">⭐⭐ 2</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="mixture_fresh_3" name="mixture_freshness" value="3">
+                                <label for="mixture_fresh_3">⭐⭐⭐ 3</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="mixture_fresh_4" name="mixture_freshness" value="4">
+                                <label for="mixture_fresh_4">⭐⭐⭐⭐ 4</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="mixture_fresh_5" name="mixture_freshness" value="5">
+                                <label for="mixture_fresh_5">⭐⭐⭐⭐⭐ 5</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="rating-group">
+                        <span class="rating-label">Overall Rating</span>
+                        <div class="stars">
+                            <div class="star-option">
+                                <input type="radio" id="mixture_overall_1" name="mixture_overall" value="1" required>
+                                <label for="mixture_overall_1">⭐ 1</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="mixture_overall_2" name="mixture_overall" value="2">
+                                <label for="mixture_overall_2">⭐⭐ 2</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="mixture_overall_3" name="mixture_overall" value="3">
+                                <label for="mixture_overall_3">⭐⭐⭐ 3</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="mixture_overall_4" name="mixture_overall" value="4">
+                                <label for="mixture_overall_4">⭐⭐⭐⭐ 4</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="mixture_overall_5" name="mixture_overall" value="5">
+                                <label for="mixture_overall_5">⭐⭐⭐⭐⭐ 5</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Boondi Mixture -->
+                <div class="section">
+                    <div class="section-title">
+                        <span class="section-emoji">⚪</span>
+                        <span>Boondi Mixture</span>
+                    </div>
+                    
+                    <div class="rating-group">
+                        <span class="rating-label">Taste</span>
+                        <div class="stars">
+                            <div class="star-option">
+                                <input type="radio" id="boondi_taste_1" name="boondi_taste" value="1" required>
+                                <label for="boondi_taste_1">⭐ 1</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="boondi_taste_2" name="boondi_taste" value="2">
+                                <label for="boondi_taste_2">⭐⭐ 2</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="boondi_taste_3" name="boondi_taste" value="3">
+                                <label for="boondi_taste_3">⭐⭐⭐ 3</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="boondi_taste_4" name="boondi_taste" value="4">
+                                <label for="boondi_taste_4">⭐⭐⭐⭐ 4</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="boondi_taste_5" name="boondi_taste" value="5">
+                                <label for="boondi_taste_5">⭐⭐⭐⭐⭐ 5</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="rating-group">
+                        <span class="rating-label">Crispiness</span>
+                        <div class="stars">
+                            <div class="star-option">
+                                <input type="radio" id="boondi_crisp_1" name="boondi_crispiness" value="1" required>
+                                <label for="boondi_crisp_1">⭐ 1</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="boondi_crisp_2" name="boondi_crispiness" value="2">
+                                <label for="boondi_crisp_2">⭐⭐ 2</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="boondi_crisp_3" name="boondi_crispiness" value="3">
+                                <label for="boondi_crisp_3">⭐⭐⭐ 3</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="boondi_crisp_4" name="boondi_crispiness" value="4">
+                                <label for="boondi_crisp_4">⭐⭐⭐⭐ 4</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="boondi_crisp_5" name="boondi_crispiness" value="5">
+                                <label for="boondi_crisp_5">⭐⭐⭐⭐⭐ 5</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="rating-group">
+                        <span class="rating-label">Spice Level</span>
+                        <div class="stars">
+                            <div class="star-option">
+                                <input type="radio" id="boondi_spice_1" name="boondi_spice" value="1" required>
+                                <label for="boondi_spice_1">⭐ 1</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="boondi_spice_2" name="boondi_spice" value="2">
+                                <label for="boondi_spice_2">⭐⭐ 2</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="boondi_spice_3" name="boondi_spice" value="3">
+                                <label for="boondi_spice_3">⭐⭐⭐ 3</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="boondi_spice_4" name="boondi_spice" value="4">
+                                <label for="boondi_spice_4">⭐⭐⭐⭐ 4</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="boondi_spice_5" name="boondi_spice" value="5">
+                                <label for="boondi_spice_5">⭐⭐⭐⭐⭐ 5</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="rating-group">
+                        <span class="rating-label">Salt Level</span>
+                        <div class="stars">
+                            <div class="star-option">
+                                <input type="radio" id="boondi_salt_1" name="boondi_salt" value="1" required>
+                                <label for="boondi_salt_1">⭐ 1</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="boondi_salt_2" name="boondi_salt" value="2">
+                                <label for="boondi_salt_2">⭐⭐ 2</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="boondi_salt_3" name="boondi_salt" value="3">
+                                <label for="boondi_salt_3">⭐⭐⭐ 3</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="boondi_salt_4" name="boondi_salt" value="4">
+                                <label for="boondi_salt_4">⭐⭐⭐⭐ 4</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="boondi_salt_5" name="boondi_salt" value="5">
+                                <label for="boondi_salt_5">⭐⭐⭐⭐⭐ 5</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="rating-group">
+                        <span class="rating-label">Freshness</span>
+                        <div class="stars">
+                            <div class="star-option">
+                                <input type="radio" id="boondi_fresh_1" name="boondi_freshness" value="1" required>
+                                <label for="boondi_fresh_1">⭐ 1</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="boondi_fresh_2" name="boondi_freshness" value="2">
+                                <label for="boondi_fresh_2">⭐⭐ 2</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="boondi_fresh_3" name="boondi_freshness" value="3">
+                                <label for="boondi_fresh_3">⭐⭐⭐ 3</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="boondi_fresh_4" name="boondi_freshness" value="4">
+                                <label for="boondi_fresh_4">⭐⭐⭐⭐ 4</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="boondi_fresh_5" name="boondi_freshness" value="5">
+                                <label for="boondi_fresh_5">⭐⭐⭐⭐⭐ 5</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="rating-group">
+                        <span class="rating-label">Overall Rating</span>
+                        <div class="stars">
+                            <div class="star-option">
+                                <input type="radio" id="boondi_overall_1" name="boondi_overall" value="1" required>
+                                <label for="boondi_overall_1">⭐ 1</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="boondi_overall_2" name="boondi_overall" value="2">
+                                <label for="boondi_overall_2">⭐⭐ 2</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="boondi_overall_3" name="boondi_overall" value="3">
+                                <label for="boondi_overall_3">⭐⭐⭐ 3</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="boondi_overall_4" name="boondi_overall" value="4">
+                                <label for="boondi_overall_4">⭐⭐⭐⭐ 4</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="boondi_overall_5" name="boondi_overall" value="5">
+                                <label for="boondi_overall_5">⭐⭐⭐⭐⭐ 5</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Ribbon Pakoda -->
+                <div class="section">
+                    <div class="section-title">
+                        <span class="section-emoji">🎀</span>
+                        <span>Ribbon Pakoda</span>
+                    </div>
+                    
+                    <div class="rating-group">
+                        <span class="rating-label">Taste</span>
+                        <div class="stars">
+                            <div class="star-option">
+                                <input type="radio" id="ribbon_taste_1" name="ribbon_taste" value="1" required>
+                                <label for="ribbon_taste_1">⭐ 1</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="ribbon_taste_2" name="ribbon_taste" value="2">
+                                <label for="ribbon_taste_2">⭐⭐ 2</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="ribbon_taste_3" name="ribbon_taste" value="3">
+                                <label for="ribbon_taste_3">⭐⭐⭐ 3</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="ribbon_taste_4" name="ribbon_taste" value="4">
+                                <label for="ribbon_taste_4">⭐⭐⭐⭐ 4</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="ribbon_taste_5" name="ribbon_taste" value="5">
+                                <label for="ribbon_taste_5">⭐⭐⭐⭐⭐ 5</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="rating-group">
+                        <span class="rating-label">Crispiness</span>
+                        <div class="stars">
+                            <div class="star-option">
+                                <input type="radio" id="ribbon_crisp_1" name="ribbon_crispiness" value="1" required>
+                                <label for="ribbon_crisp_1">⭐ 1</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="ribbon_crisp_2" name="ribbon_crispiness" value="2">
+                                <label for="ribbon_crisp_2">⭐⭐ 2</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="ribbon_crisp_3" name="ribbon_crispiness" value="3">
+                                <label for="ribbon_crisp_3">⭐⭐⭐ 3</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="ribbon_crisp_4" name="ribbon_crispiness" value="4">
+                                <label for="ribbon_crisp_4">⭐⭐⭐⭐ 4</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="ribbon_crisp_5" name="ribbon_crispiness" value="5">
+                                <label for="ribbon_crisp_5">⭐⭐⭐⭐⭐ 5</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="rating-group">
+                        <span class="rating-label">Spice Level</span>
+                        <div class="stars">
+                            <div class="star-option">
+                                <input type="radio" id="ribbon_spice_1" name="ribbon_spice" value="1" required>
+                                <label for="ribbon_spice_1">⭐ 1</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="ribbon_spice_2" name="ribbon_spice" value="2">
+                                <label for="ribbon_spice_2">⭐⭐ 2</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="ribbon_spice_3" name="ribbon_spice" value="3">
+                                <label for="ribbon_spice_3">⭐⭐⭐ 3</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="ribbon_spice_4" name="ribbon_spice" value="4">
+                                <label for="ribbon_spice_4">⭐⭐⭐⭐ 4</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="ribbon_spice_5" name="ribbon_spice" value="5">
+                                <label for="ribbon_spice_5">⭐⭐⭐⭐⭐ 5</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="rating-group">
+                        <span class="rating-label">Salt Level</span>
+                        <div class="stars">
+                            <div class="star-option">
+                                <input type="radio" id="ribbon_salt_1" name="ribbon_salt" value="1" required>
+                                <label for="ribbon_salt_1">⭐ 1</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="ribbon_salt_2" name="ribbon_salt" value="2">
+                                <label for="ribbon_salt_2">⭐⭐ 2</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="ribbon_salt_3" name="ribbon_salt" value="3">
+                                <label for="ribbon_salt_3">⭐⭐⭐ 3</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="ribbon_salt_4" name="ribbon_salt" value="4">
+                                <label for="ribbon_salt_4">⭐⭐⭐⭐ 4</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="ribbon_salt_5" name="ribbon_salt" value="5">
+                                <label for="ribbon_salt_5">⭐⭐⭐⭐⭐ 5</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="rating-group">
+                        <span class="rating-label">Freshness</span>
+                        <div class="stars">
+                            <div class="star-option">
+                                <input type="radio" id="ribbon_fresh_1" name="ribbon_freshness" value="1" required>
+                                <label for="ribbon_fresh_1">⭐ 1</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="ribbon_fresh_2" name="ribbon_freshness" value="2">
+                                <label for="ribbon_fresh_2">⭐⭐ 2</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="ribbon_fresh_3" name="ribbon_freshness" value="3">
+                                <label for="ribbon_fresh_3">⭐⭐⭐ 3</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="ribbon_fresh_4" name="ribbon_freshness" value="4">
+                                <label for="ribbon_fresh_4">⭐⭐⭐⭐ 4</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="ribbon_fresh_5" name="ribbon_freshness" value="5">
+                                <label for="ribbon_fresh_5">⭐⭐⭐⭐⭐ 5</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="rating-group">
+                        <span class="rating-label">Overall Rating</span>
+                        <div class="stars">
+                            <div class="star-option">
+                                <input type="radio" id="ribbon_overall_1" name="ribbon_overall" value="1" required>
+                                <label for="ribbon_overall_1">⭐ 1</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="ribbon_overall_2" name="ribbon_overall" value="2">
+                                <label for="ribbon_overall_2">⭐⭐ 2</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="ribbon_overall_3" name="ribbon_overall" value="3">
+                                <label for="ribbon_overall_3">⭐⭐⭐ 3</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="ribbon_overall_4" name="ribbon_overall" value="4">
+                                <label for="ribbon_overall_4">⭐⭐⭐⭐ 4</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="ribbon_overall_5" name="ribbon_overall" value="5">
+                                <label for="ribbon_overall_5">⭐⭐⭐⭐⭐ 5</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Mullu Murukku -->
+                <div class="section">
+                    <div class="section-title">
+                        <span class="section-emoji">🌀</span>
+                        <span>Mullu Murukku (With Thorns)</span>
+                    </div>
+                    
+                    <div class="rating-group">
+                        <span class="rating-label">Taste</span>
+                        <div class="stars">
+                            <div class="star-option">
+                                <input type="radio" id="mullu_taste_1" name="mullu_taste" value="1" required>
+                                <label for="mullu_taste_1">⭐ 1</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="mullu_taste_2" name="mullu_taste" value="2">
+                                <label for="mullu_taste_2">⭐⭐ 2</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="mullu_taste_3" name="mullu_taste" value="3">
+                                <label for="mullu_taste_3">⭐⭐⭐ 3</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="mullu_taste_4" name="mullu_taste" value="4">
+                                <label for="mullu_taste_4">⭐⭐⭐⭐ 4</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="mullu_taste_5" name="mullu_taste" value="5">
+                                <label for="mullu_taste_5">⭐⭐⭐⭐⭐ 5</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="rating-group">
+                        <span class="rating-label">Crispiness</span>
+                        <div class="stars">
+                            <div class="star-option">
+                                <input type="radio" id="mullu_crisp_1" name="mullu_crispiness" value="1" required>
+                                <label for="mullu_crisp_1">⭐ 1</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="mullu_crisp_2" name="mullu_crispiness" value="2">
+                                <label for="mullu_crisp_2">⭐⭐ 2</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="mullu_crisp_3" name="mullu_crispiness" value="3">
+                                <label for="mullu_crisp_3">⭐⭐⭐ 3</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="mullu_crisp_4" name="mullu_crispiness" value="4">
+                                <label for="mullu_crisp_4">⭐⭐⭐⭐ 4</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="mullu_crisp_5" name="mullu_crispiness" value="5">
+                                <label for="mullu_crisp_5">⭐⭐⭐⭐⭐ 5</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="rating-group">
+                        <span class="rating-label">Spice Level</span>
+                        <div class="stars">
+                            <div class="star-option">
+                                <input type="radio" id="mullu_spice_1" name="mullu_spice" value="1" required>
+                                <label for="mullu_spice_1">⭐ 1</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="mullu_spice_2" name="mullu_spice" value="2">
+                                <label for="mullu_spice_2">⭐⭐ 2</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="mullu_spice_3" name="mullu_spice" value="3">
+                                <label for="mullu_spice_3">⭐⭐⭐ 3</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="mullu_spice_4" name="mullu_spice" value="4">
+                                <label for="mullu_spice_4">⭐⭐⭐⭐ 4</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="mullu_spice_5" name="mullu_spice" value="5">
+                                <label for="mullu_spice_5">⭐⭐⭐⭐⭐ 5</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="rating-group">
+                        <span class="rating-label">Salt Level</span>
+                        <div class="stars">
+                            <div class="star-option">
+                                <input type="radio" id="mullu_salt_1" name="mullu_salt" value="1" required>
+                                <label for="mullu_salt_1">⭐ 1</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="mullu_salt_2" name="mullu_salt" value="2">
+                                <label for="mullu_salt_2">⭐⭐ 2</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="mullu_salt_3" name="mullu_salt" value="3">
+                                <label for="mullu_salt_3">⭐⭐⭐ 3</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="mullu_salt_4" name="mullu_salt" value="4">
+                                <label for="mullu_salt_4">⭐⭐⭐⭐ 4</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="mullu_salt_5" name="mullu_salt" value="5">
+                                <label for="mullu_salt_5">⭐⭐⭐⭐⭐ 5</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="rating-group">
+                        <span class="rating-label">Freshness</span>
+                        <div class="stars">
+                            <div class="star-option">
+                                <input type="radio" id="mullu_fresh_1" name="mullu_freshness" value="1" required>
+                                <label for="mullu_fresh_1">⭐ 1</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="mullu_fresh_2" name="mullu_freshness" value="2">
+                                <label for="mullu_fresh_2">⭐⭐ 2</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="mullu_fresh_3" name="mullu_freshness" value="3">
+                                <label for="mullu_fresh_3">⭐⭐⭐ 3</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="mullu_fresh_4" name="mullu_freshness" value="4">
+                                <label for="mullu_fresh_4">⭐⭐⭐⭐ 4</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="mullu_fresh_5" name="mullu_freshness" value="5">
+                                <label for="mullu_fresh_5">⭐⭐⭐⭐⭐ 5</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="rating-group">
+                        <span class="rating-label">Overall Rating</span>
+                        <div class="stars">
+                            <div class="star-option">
+                                <input type="radio" id="mullu_overall_1" name="mullu_overall" value="1" required>
+                                <label for="mullu_overall_1">⭐ 1</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="mullu_overall_2" name="mullu_overall" value="2">
+                                <label for="mullu_overall_2">⭐⭐ 2</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="mullu_overall_3" name="mullu_overall" value="3">
+                                <label for="mullu_overall_3">⭐⭐⭐ 3</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="mullu_overall_4" name="mullu_overall" value="4">
+                                <label for="mullu_overall_4">⭐⭐⭐⭐ 4</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="mullu_overall_5" name="mullu_overall" value="5">
+                                <label for="mullu_overall_5">⭐⭐⭐⭐⭐ 5</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Thenkuzhal Plain -->
+                <div class="section">
+                    <div class="section-title">
+                        <span class="section-emoji">⭕</span>
+                        <span>Thenkuzhal Plain (White)</span>
+                    </div>
+                    
+                    <div class="rating-group">
+                        <span class="rating-label">Taste</span>
+                        <div class="stars">
+                            <div class="star-option">
+                                <input type="radio" id="then_taste_1" name="then_taste" value="1" required>
+                                <label for="then_taste_1">⭐ 1</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="then_taste_2" name="then_taste" value="2">
+                                <label for="then_taste_2">⭐⭐ 2</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="then_taste_3" name="then_taste" value="3">
+                                <label for="then_taste_3">⭐⭐⭐ 3</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="then_taste_4" name="then_taste" value="4">
+                                <label for="then_taste_4">⭐⭐⭐⭐ 4</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="then_taste_5" name="then_taste" value="5">
+                                <label for="then_taste_5">⭐⭐⭐⭐⭐ 5</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="rating-group">
+                        <span class="rating-label">Crispiness</span>
+                        <div class="stars">
+                            <div class="star-option">
+                                <input type="radio" id="then_crisp_1" name="then_crispiness" value="1" required>
+                                <label for="then_crisp_1">⭐ 1</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="then_crisp_2" name="then_crispiness" value="2">
+                                <label for="then_crisp_2">⭐⭐ 2</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="then_crisp_3" name="then_crispiness" value="3">
+                                <label for="then_crisp_3">⭐⭐⭐ 3</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="then_crisp_4" name="then_crispiness" value="4">
+                                <label for="then_crisp_4">⭐⭐⭐⭐ 4</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="then_crisp_5" name="then_crispiness" value="5">
+                                <label for="then_crisp_5">⭐⭐⭐⭐⭐ 5</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="rating-group">
+                        <span class="rating-label">Spice Level</span>
+                        <div class="stars">
+                            <div class="star-option">
+                                <input type="radio" id="then_spice_1" name="then_spice" value="1" required>
+                                <label for="then_spice_1">⭐ 1</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="then_spice_2" name="then_spice" value="2">
+                                <label for="then_spice_2">⭐⭐ 2</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="then_spice_3" name="then_spice" value="3">
+                                <label for="then_spice_3">⭐⭐⭐ 3</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="then_spice_4" name="then_spice" value="4">
+                                <label for="then_spice_4">⭐⭐⭐⭐ 4</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="then_spice_5" name="then_spice" value="5">
+                                <label for="then_spice_5">⭐⭐⭐⭐⭐ 5</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="rating-group">
+                        <span class="rating-label">Salt Level</span>
+                        <div class="stars">
+                            <div class="star-option">
+                                <input type="radio" id="then_salt_1" name="then_salt" value="1" required>
+                                <label for="then_salt_1">⭐ 1</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="then_salt_2" name="then_salt" value="2">
+                                <label for="then_salt_2">⭐⭐ 2</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="then_salt_3" name="then_salt" value="3">
+                                <label for="then_salt_3">⭐⭐⭐ 3</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="then_salt_4" name="then_salt" value="4">
+                                <label for="then_salt_4">⭐⭐⭐⭐ 4</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="then_salt_5" name="then_salt" value="5">
+                                <label for="then_salt_5">⭐⭐⭐⭐⭐ 5</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="rating-group">
+                        <span class="rating-label">Freshness</span>
+                        <div class="stars">
+                            <div class="star-option">
+                                <input type="radio" id="then_fresh_1" name="then_freshness" value="1" required>
+                                <label for="then_fresh_1">⭐ 1</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="then_fresh_2" name="then_freshness" value="2">
+                                <label for="then_fresh_2">⭐⭐ 2</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="then_fresh_3" name="then_freshness" value="3">
+                                <label for="then_fresh_3">⭐⭐⭐ 3</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="then_fresh_4" name="then_freshness" value="4">
+                                <label for="then_fresh_4">⭐⭐⭐⭐ 4</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="then_fresh_5" name="then_freshness" value="5">
+                                <label for="then_fresh_5">⭐⭐⭐⭐⭐ 5</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="rating-group">
+                        <span class="rating-label">Overall Rating</span>
+                        <div class="stars">
+                            <div class="star-option">
+                                <input type="radio" id="then_overall_1" name="then_overall" value="1" required>
+                                <label for="then_overall_1">⭐ 1</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="then_overall_2" name="then_overall" value="2">
+                                <label for="then_overall_2">⭐⭐ 2</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="then_overall_3" name="then_overall" value="3">
+                                <label for="then_overall_3">⭐⭐⭐ 3</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="then_overall_4" name="then_overall" value="4">
+                                <label for="then_overall_4">⭐⭐⭐⭐ 4</label>
+                            </div>
+                            <div class="star-option">
+                                <input type="radio" id="then_overall_5" name="then_overall" value="5">
+                                <label for="then_overall_5">⭐⭐⭐⭐⭐ 5</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Additional Comments -->
+                <div class="section">
+                    <div class="section-title">
+                        <span class="section-emoji">💬</span>
+                        <span>Additional Feedback</span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="comments">Any additional comments or suggestions?</label>
+                        <textarea id="comments" name="comments" placeholder="Tell us what you loved or what we can improve..."></textarea>
+                    </div>
+                </div>
+                
+                <button type="submit" class="submit-btn">Submit Feedback</button>
+            </form>
+            
+            <div class="success-message" id="successMessage">
+                <h3>Thank You! 🙏</h3>
+                <p>Your feedback has been received successfully. We really appreciate your time and honest review!</p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Form submission handling
+        const form = document.getElementById('feedbackForm');
+        const successMessage = document.getElementById('successMessage');
+        
+        form.addEventListener('submit', function() {
+            // Show success message after form submission
+            setTimeout(function() {
+                form.style.display = 'none';
+                successMessage.classList.add('show');
+                
+                // Scroll to top
+                window.scrollTo({top: 0, behavior: 'smooth'});
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
